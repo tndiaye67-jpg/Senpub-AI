@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#123c32" name="theme-color"/>
+<meta content="SENPUB AI, assistant de création publicitaire pour les entrepreneurs du Sénégal." name="description"/>
+<meta content="noindex, nofollow" name="robots"/><title>Administration | SENPUB AI</title>
+<link href="styles.css" rel="stylesheet"/>
+<link href="dashboard.css" rel="stylesheet"/>
+<link href="portfolio.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
+<script src="supabase-config.js"></script>
+<script defer="" src="app.js"></script><script defer src="admin.js"></script>
+</head>
+<body class="is-admin" data-portal="admin">
+<div class="app-shell">
+<aside class="sidebar">
+<a aria-label="SENPUB AI, administration" class="brand" href="/admin"><span aria-hidden="true" class="brand-mark">S</span><span class="brand-name">SENPUB<span>AI</span></span></a>
+<div class="workspace-label" id="workspace-label">ESPACE CLIENT</div>
+<nav aria-label="Navigation principale" class="side-nav">
+
+<button class="nav-item" data-role="admin" data-view="dashboard" type="button"><span aria-hidden="true" class="nav-icon">▦</span> Dashboard <span class="nav-count" id="request-count">0</span></button>
+<button class="nav-item" data-role="admin" data-view="integration" type="button"><span aria-hidden="true" class="nav-icon">↗</span> Intégration</button>
+</nav>
+<div class="sidebar-bottom"><span class="online-dot"></span><div><strong>Mode local</strong><small>Accès réservé</small></div><span aria-label="Sénégal" class="flag-sn"><i></i><i></i><i></i></span></div>
+</aside>
+<main class="main-area">
+<header class="topbar">
+<div class="breadcrumb"><span>Studio</span><span class="crumb-separator">/</span><strong id="breadcrumb-page">Nouvelle demande</strong></div>
+<div class="topbar-actions"><label class="language-switch" for="response-language"><span>Réponse</span><select aria-label="Langue des réponses" id="response-language"><option value="fr">Français</option><option value="wo">Wolof</option></select></label><span aria-label="Espace Sénégal" class="topbar-avatar">SN</span></div>
+</header>
+<section aria-labelledby="page-title" class="page-view is-visible" id="view-create">
+
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> STUDIO SÉNÉGAL</div><h1 id="page-title">Dossier client<span class="title-period">.</span></h1><p class="page-subtitle">Consultez et modifiez le prompt généré.</p></div><div class="request-id" id="request-id"><span class="request-id-dot"></span><span id="request-id-label">BROUILLON</span></div></div>
+
+
+
+<div class="workbench">
+<section aria-label="Conversation avec SENPUB AI" class="conversation-panel panel">
+<div class="panel-header"><div aria-hidden="true" class="assistant-avatar"><span>S</span><i></i></div><div class="assistant-heading"><strong>SENPUB AI</strong><small><span class="online-dot"></span> Assistant de création</small></div><button aria-label="Nouvelle conversation" class="icon-button" id="reset-button" title="Nouvelle conversation" type="button">↻</button></div>
+<div aria-live="polite" class="conversation" id="conversation"><div class="message-row assistant-row"><div aria-hidden="true" class="message-avatar">S</div><div class="message-content"><div class="message-meta">SENPUB AI <time>maintenant</time></div><div class="message-bubble">Nanga def ? Décrivez simplement ce que vous souhaitez créer. Je vous aiderai à préparer votre demande.</div></div></div></div>
+<form class="composer" id="composer-form"><label class="sr-only" for="composer-input">Votre réponse</label><textarea id="composer-input" placeholder="Ex. Une vidéo TikTok pour mon lait corporel Brownskin..." required="" rows="2"></textarea><div class="composer-footer"><span class="composer-hint"><span aria-hidden="true" class="sparkle">✳</span> Une idée suffit pour commencer</span><button class="send-button" id="send-button" type="submit"><span id="send-label">Analyser</span><span aria-hidden="true">↗</span></button></div></form>
+<div class="question-progress" hidden="" id="question-progress"><span class="progress-track"><i id="progress-fill"></i></span><span id="progress-label"></span></div>
+</section>
+<aside aria-label="Aperçu du dossier" class="brief-panel">
+<section class="panel brief-card"><div class="brief-topline"><span class="section-kicker">VOTRE DOSSIER</span><span class="brief-state" id="brief-state">EN ATTENTE</span></div><div aria-hidden="true" class="brief-service-icon" id="brief-service-icon">✳</div><h2 id="brief-title">Votre projet<br/>commence ici.</h2><p class="brief-intro" id="brief-intro">Les détails partagés apparaîtront au fur et à mesure de la conversation.</p><div class="brief-divider"></div><div class="brief-facts" id="brief-facts"><div class="empty-fact"><span></span><span></span></div><div class="empty-fact short"><span></span><span></span></div><div class="empty-fact"><span></span><span></span></div></div><div class="brief-actions" hidden="" id="brief-actions"><button class="primary-button" id="generate-button" type="button">Générer le dossier <span aria-hidden="true">→</span></button></div></section>
+<section class="result-card" hidden="" id="result-card"><div class="result-head"><div><span class="section-kicker">DOSSIER PRÊT</span><h2>À transmettre</h2></div><span aria-label="Prêt" class="ready-check">✓</span></div><p class="ready-message">J'ai suffisamment d'informations pour préparer votre projet.</p><div aria-label="Format du résultat" class="result-tabs" role="tablist"><button aria-selected="true" class="result-tab is-active" data-result-tab="preview" role="tab" type="button">Aperçu</button><button aria-selected="false" class="result-tab" data-result-tab="json" role="tab" type="button">JSON</button></div><div class="result-content" id="result-preview" role="tabpanel"></div><div class="json-content" hidden="" id="result-json" role="tabpanel"><pre id="json-output"></pre></div><div class="result-actions"><button class="secondary-button" id="copy-button" type="button"><span aria-hidden="true">▣</span> Copier le prompt</button><button aria-label="Télécharger le JSON" class="icon-button download-button" id="download-button" title="Télécharger le JSON" type="button">↓</button></div><button class="webhook-button" hidden="" id="webhook-send-button" type="button">Envoyer au dashboard <span aria-hidden="true">↗</span></button><p aria-live="polite" class="delivery-status" id="delivery-status"></p></section>
+</aside>
+</div>
+<footer class="page-footer"><span>CRÉER AVEC SENS.</span><span>DAKAR · SÉNÉGAL</span></footer>
+</section>
+<section aria-labelledby="dashboard-title" class="page-view" hidden="" id="view-dashboard">
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ESPACE ADMINISTRATEUR</div><h1 id="dashboard-title">Dashboard<span class="title-period">.</span></h1><p class="page-subtitle">Suivez les demandes et gérez les prompts générés.</p></div><a class="dashboard-back-link" href="/">↗ Voir le site client</a></div>
+<section class="admin-access-panel panel" hidden="" id="admin-access-panel">
+<span class="section-kicker">ACCÈS ADMINISTRATEUR</span>
+<h2>Connexion sécurisée</h2>
+<p aria-live="polite" class="admin-access-message" id="admin-access-message"></p>
+<form class="admin-login-form" hidden="" id="admin-login-form">
+<label for="admin-email">Adresse e-mail</label><input autocomplete="username" id="admin-email" required="" type="email"/>
+<label for="admin-password">Mot de passe</label><input autocomplete="current-password" id="admin-password" required="" type="password"/>
+<button class="primary-button" type="submit">Se connecter <span aria-hidden="true">→</span></button>
+<button class="forgot-password-link" id="admin-forgot-password" type="button">Mot de passe oublié ?</button>
+</form>
+<button class="secondary-button admin-logout" hidden="" id="admin-logout" type="button">Se déconnecter</button>
+</section>
+<div hidden="" id="admin-dashboard-content">
+<div class="admin-local-notice" id="admin-local-notice"><span aria-hidden="true">!</span><p><strong>Mode local non protégé.</strong> Configure Supabase avant de publier si l’espace admin doit être privé et partagé.</p></div>
+<div aria-label="Résumé des demandes" class="dashboard-metrics">
+<article class="metric-card"><span class="metric-label">DEMANDES REÇUES</span><strong id="metric-total">0</strong><span class="metric-caption">dans cet espace navigateur</span></article>
+<article class="metric-card metric-new"><span class="metric-label">À TRAITER</span><strong id="metric-new">0</strong><span class="metric-caption">prompts en attente</span></article>
+<article class="metric-card metric-done"><span class="metric-label">TRAITÉES</span><strong id="metric-treated">0</strong><span class="metric-caption">dossiers terminés</span></article>
+</div>
+<div class="dash-progress"><div class="dash-progress-head"><span>Avancement du traitement</span><strong id="dash-progress-pct">0 %</strong></div><div class="dash-progress-bar"><i id="dash-progress-bar"></i></div></div>
+<section class="dash-toolbar" aria-label="Filtrer les demandes"><label class="dash-search"><span aria-hidden="true">⌕</span><input id="req-search" type="search" placeholder="Rechercher une demande, un service…" autocomplete="off" aria-label="Rechercher une demande"/></label><div class="dash-segment" role="group" aria-label="Filtrer par statut"><button type="button" class="is-active" data-filter="all">Toutes</button><button type="button" data-filter="new">Nouvelles</button><button type="button" data-filter="treated">Traitées</button></div></section>
+<p class="dash-empty-filter" id="dash-empty-filter" hidden>Aucune demande ne correspond à votre recherche.</p>
+<div class="requests-panel panel" id="requests-list"></div>
+<section aria-labelledby="portfolio-admin-title" class="portfolio-admin-panel panel">
+<div class="portfolio-admin-heading"><div><span class="section-kicker">GALERIE CLIENT</span><h2 id="portfolio-admin-title">Exemples de créations</h2><p>Ajoute des réalisations pour les afficher dans la galerie publique.</p></div></div>
+<form class="portfolio-form" id="portfolio-form">
+<div class="portfolio-form-grid">
+<div class="portfolio-form-field"><label for="portfolio-title">Nom de la création</label><input id="portfolio-title" maxlength="120" name="title" placeholder="Ex. Campagne Naatal" required=""/></div>
+<div class="portfolio-form-field"><label for="portfolio-service">Type de création</label><select id="portfolio-service" name="service" required=""><option value="affiche">Affiche publicitaire</option><option value="video">Vidéo publicitaire</option><option value="logo">Logo professionnel</option></select></div>
+<div class="portfolio-form-field portfolio-caption-field"><label for="portfolio-caption">Légende</label><input id="portfolio-caption" maxlength="240" name="caption" placeholder="Ex. Identité de marque · Dakar"/></div>
+<div class="portfolio-form-field portfolio-image-field"><label for="portfolio-image">Image de présentation</label><input accept="image/jpeg,image/png,image/webp" id="portfolio-image" name="image" required="" type="file"/><small>JPG, PNG ou WebP · maximum 8 Mo</small></div>
+</div>
+<div class="portfolio-form-footer"><label class="portfolio-publish-toggle"><input checked="" id="portfolio-publish" type="checkbox"/> Publier dans la galerie client</label><button class="primary-button" id="portfolio-submit" type="submit">Ajouter une création <span aria-hidden="true">→</span></button></div>
+<p aria-live="polite" class="portfolio-form-status" id="portfolio-form-status"></p>
+</form>
+<div class="admin-portfolio-list" id="admin-portfolio-list"></div>
+</section>
+</div>
+</section>
+<section aria-labelledby="integration-title" class="page-view" hidden="" id="view-integration"><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> CONNEXION</div><h1 id="integration-title">Intégration<span class="title-period">.</span></h1><p class="page-subtitle">Reliez les nouveaux dossiers à votre backend.</p></div></div><section class="integration-panel panel"><div aria-hidden="true" class="integration-icon">↗</div><div class="integration-copy"><span class="section-kicker">WEBHOOK DE RÉCEPTION</span><h2>Votre dashboard SENPUB AI</h2><p>Les demandes seront envoyées en JSON avec les champs <code>client_description</code>, <code>service</code>, <code>brief</code>, <code>prompt</code>, <code>script</code>, <code>production_info</code> et <code>status</code>.</p></div><form class="webhook-form" id="webhook-form"><label for="webhook-url">URL du webhook</label><div class="webhook-input-row"><input autocomplete="url" id="webhook-url" placeholder="https://votre-api.sn/webhook" type="url"/><button class="primary-button" type="submit">Enregistrer <span aria-hidden="true">→</span></button></div><p class="form-note" id="webhook-note">Aucune URL configurée. Les résultats restent disponibles en JSON.</p></form></section><div class="integration-footnote"><span aria-hidden="true" class="lock-mark">◇</span><span>Aucune clé secrète n’est demandée ni stockée dans le navigateur. Configurez l’authentification côté serveur.</span></div></section>
+</main>
+</div>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+</body>
+</html>

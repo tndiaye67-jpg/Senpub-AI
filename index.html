@@ -1,16 +1,89 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SenPub AI</title>
-    <meta property="og:image" content="https://bolt.new/static/og_default.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://bolt.new/static/og_default.png" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#123c32" name="theme-color"/>
+<meta content="SENPUB AI, assistant de création publicitaire pour les entrepreneurs du Sénégal." name="description"/>
+<title>SENPUB AI | Studio de création</title>
+<link href="styles.css" rel="stylesheet"/>
+
+<link href="portfolio.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
+<script src="supabase-config.js"></script>
+<script defer src="app.js"></script><script defer src="poster.js"></script>
+</head>
+<body class="is-client" data-portal="client">
+<div class="app-shell">
+<aside class="sidebar">
+<a aria-label="SENPUB AI, accueil client" class="brand" href="#client"><span aria-hidden="true" class="brand-mark">S</span><span class="brand-name">SENPUB<span>AI</span></span></a>
+<div class="workspace-label" id="workspace-label">ESPACE CLIENT</div>
+<nav aria-label="Navigation principale" class="side-nav">
+<button class="nav-item is-active" data-role="client" data-view="create" type="button"><span aria-hidden="true" class="nav-icon">＋</span> Nouvelle demande</button>
+
+
+</nav>
+<div class="sidebar-bottom"><span class="online-dot"></span><div><strong>Mode local</strong><small>Les données restent ici</small></div><span aria-label="Sénégal" class="flag-sn"><i></i><i></i><i></i></span></div>
+</aside>
+<main class="main-area">
+<header class="topbar">
+<div class="breadcrumb"><span>Studio</span><span class="crumb-separator">/</span><strong id="breadcrumb-page">Nouvelle demande</strong></div>
+<div class="topbar-actions"><label class="language-switch" for="response-language"><span>Réponse</span><select aria-label="Langue des réponses" id="response-language"><option value="fr">Français</option><option value="wo">Wolof</option></select></label><span aria-label="Espace Sénégal" class="topbar-avatar">SN</span></div>
+</header>
+<section aria-labelledby="page-title" class="page-view is-visible" id="view-create">
+<section aria-label="Affiche principale SenPub AI" class="client-hero-banner">
+<div class="poster-stage"><img alt="Affiche SenPub AI" fetchpriority="high" height="1024" src="images/1000686664.png" width="1536"/><a aria-label="Accueil" class="poster-hotspot" data-target="#view-create" href="#view-create" style="left:30.08%;top:2.93%;width:5.21%;height:3.91%"></a><a aria-label="Nos services" class="poster-hotspot" data-target="#order-section" href="#order-section" style="left:37.11%;top:2.93%;width:8.20%;height:3.91%"></a><a aria-label="Nos créations" class="poster-hotspot" data-target="#creations" href="#creations" style="left:47.01%;top:2.93%;width:8.79%;height:3.91%"></a><a aria-label="Tarifs" class="poster-hotspot" data-target="#order-section" href="#order-section" style="left:57.49%;top:2.93%;width:4.17%;height:3.91%"></a><a aria-label="Avis clients" class="poster-hotspot" data-target="#creations" href="#creations" style="left:63.35%;top:2.93%;width:7.36%;height:3.91%"></a><a aria-label="Commander maintenant" class="poster-hotspot" data-target="#order-section" href="#order-section" style="left:73.44%;top:1.76%;width:24.22%;height:6.25%"></a><a aria-label="Commander maintenant" class="poster-hotspot" data-target="#order-section" href="#order-section" style="left:5.08%;top:56.74%;width:34.31%;height:7.62%"></a><a aria-label="Commander une affiche publicitaire" class="poster-hotspot" data-order-service="affiche" href="#composer-input" style="left:3.65%;top:42.58%;width:7.68%;height:12.89%"></a><a aria-label="Commander une vidéo publicitaire" class="poster-hotspot" data-order-service="video" href="#composer-input" style="left:13.41%;top:42.58%;width:7.68%;height:12.89%"></a><a aria-label="Commander un logo professionnel" class="poster-hotspot" data-prefill="Je souhaite commander un logo professionnel." href="#composer-input" style="left:22.92%;top:42.58%;width:9.11%;height:12.89%"></a><a aria-label="Commander un design T-shirt" class="poster-hotspot" data-prefill="Je souhaite commander un design T-shirt." href="#composer-input" style="left:34.77%;top:42.58%;width:5.21%;height:12.89%"></a><a aria-label="Affiche pour cosmétiques" class="poster-hotspot" data-prefill="Je souhaite une affiche publicitaire pour mon activité de cosmétiques." href="#composer-input" style="left:1.17%;top:75.88%;width:17.32%;height:20.80%"></a><a aria-label="Affiche pour alimentation" class="poster-hotspot" data-prefill="Je souhaite une affiche publicitaire pour mon activité d’alimentation." href="#composer-input" style="left:19.40%;top:75.88%;width:17.45%;height:20.80%"></a><a aria-label="Affiche pour évènement" class="poster-hotspot" data-prefill="Je souhaite une affiche publicitaire pour mon évènement." href="#composer-input" style="left:37.76%;top:75.88%;width:15.30%;height:20.80%"></a><a aria-label="Affiche pour entreprise" class="poster-hotspot" data-prefill="Je souhaite une affiche publicitaire pour mon entreprise." href="#composer-input" style="left:54.04%;top:75.88%;width:14.78%;height:20.80%"></a><a aria-label="Design T-shirt" class="poster-hotspot" data-prefill="Je souhaite commander un design T-shirt." href="#composer-input" style="left:69.79%;top:75.88%;width:13.35%;height:20.80%"></a><a aria-label="Logo" class="poster-hotspot" data-prefill="Je souhaite commander un logo professionnel." href="#composer-input" style="left:84.38%;top:75.88%;width:14.19%;height:20.80%"></a></div>
+</section>
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> STUDIO SÉNÉGAL</div><h1 id="page-title">Nouvelle demande<span class="title-period">.</span></h1><p class="page-subtitle">Décrivez votre projet pour commencer.</p></div><div class="request-id" id="request-id"><span class="request-id-dot"></span><span id="request-id-label">BROUILLON</span></div></div>
+<section aria-labelledby="home-pricing-title" class="home-pricing" id="order-section">
+<div class="pricing-heading"><span class="section-kicker" id="home-pricing-title">TARIFS DE COMMANDE</span><span class="pricing-fixed"><i></i> PRIX FIXES</span></div>
+<div class="pricing-options">
+<article class="pricing-option"><div class="pricing-name"><span aria-hidden="true" class="pricing-icon">▧</span><div><strong>Affiche publicitaire</strong><small>Création visuelle sur mesure</small></div></div><div class="pricing-value"><strong>5 000</strong><span>FCFA</span></div><button aria-label="Commander une affiche publicitaire à 5 000 FCFA" class="pricing-order" data-order-service="affiche" type="button">Commander <span aria-hidden="true">→</span></button></article>
+<article class="pricing-option"><div class="pricing-name"><span aria-hidden="true" class="pricing-icon pricing-icon-video">▷</span><div><strong>Vidéo publicitaire</strong><small>Spot court pour vos réseaux</small></div></div><div class="pricing-value"><strong>15 000</strong><span>FCFA</span></div><button aria-label="Commander une vidéo publicitaire à 15 000 FCFA" class="pricing-order" data-order-service="video" type="button">Commander <span aria-hidden="true">→</span></button></article>
+</div>
+<div aria-label="Moyens de paiement proposés" class="payment-methods"><span class="payment-label">PAIEMENT</span><span aria-label="Wave" class="payment-chip payment-wave" role="img"><svg aria-hidden="true" viewbox="0 0 24 24"><rect fill="#1DC8FF" height="24" rx="6" width="24"></rect><path d="M4 10c2-2.5 4-2.5 6 0s4 2.5 6 0 3-1.5 4-.5M4 15.5c2-2.5 4-2.5 6 0s4 2.5 6 0 3-1.5 4-.5" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2"></path></svg><b>wave</b></span><span aria-label="Orange Money" class="payment-chip payment-orange" role="img"><svg aria-hidden="true" viewbox="0 0 24 24"><rect fill="#FF7900" height="24" rx="3" width="24"></rect><circle cx="12" cy="12" fill="none" r="5.5" stroke="#fff" stroke-width="2.6"></circle></svg><b>Orange Money</b></span><span aria-label="Visa" class="payment-chip payment-visa" role="img"><b>VISA</b></span><span class="payment-note">Affichés à titre informatif · paiement en ligne non activé</span></div>
+</section>
+<section aria-labelledby="gallery-title" class="creation-gallery" id="creations">
+<div class="gallery-heading"><div><span class="section-kicker">INSPIRATION SÉNÉGALAISE</span><h2 id="gallery-title">Concepts créatifs</h2></div><span class="demo-label"><i></i> EXEMPLES DE DÉMONSTRATION</span></div>
+<div class="gallery-grid">
+<article class="creation-card">
+<div class="creation-art art-poster"><span class="art-tag">01 / AFFICHE</span><div class="poster-copy"><span>DAKAR · FAIT MAISON</span><strong>Le goût<br/>du partage.</strong><i>YASSA CHEZ AWA</i></div><span class="poster-stamp">100%<br/>LOCAL</span></div>
+<div class="creation-caption"><div><strong>Yassa chez Awa</strong><span>Campagne restaurant · Affiche</span></div><span aria-hidden="true" class="creation-arrow">↗</span></div>
+</article>
+<article class="creation-card">
+<div class="creation-art art-video"><span class="art-tag">02 / VIDÉO</span><span class="video-time">REEL · 15 S</span><div class="video-product"><span>SOINS NATURELS</span><strong>La peau<br/>en confiance.</strong><i>BROWNSKIN</i></div><span aria-hidden="true" class="play-mark">▶</span></div>
+<div class="creation-caption"><div><strong>Brownskin</strong><span>Spot vertical · TikTok</span></div><span aria-hidden="true" class="creation-arrow">↗</span></div>
+</article>
+<article class="creation-card">
+<div class="creation-art art-logo"><span class="art-tag">03 / IDENTITÉ</span><div class="logo-lockup"><span aria-hidden="true" class="logo-emblem">N</span><strong>Naatal</strong><i>BEAUTÉ NATURELLE</i></div><span class="logo-note">SIMPLE. VIVANT. SÉNÉGALAIS.</span></div>
+<div class="creation-caption"><div><strong>Naatal</strong><span>Identité de marque · Logo</span></div><span aria-hidden="true" class="creation-arrow">↗</span></div>
+</article>
+</div>
+<p class="gallery-disclaimer">Visuels conceptuels créés pour la démonstration.</p>
+</section>
+<section aria-labelledby="published-gallery-title" class="published-gallery" hidden="" id="client-portfolio-section">
+<div class="gallery-heading"><div><span class="section-kicker">PORTFOLIO SENPUB</span><h2 id="published-gallery-title">Nos créations</h2></div></div>
+<div class="published-gallery-grid" id="client-portfolio-items"></div>
+</section>
+<div class="workbench">
+<section aria-label="Conversation avec SENPUB AI" class="conversation-panel panel">
+<div class="panel-header"><div aria-hidden="true" class="assistant-avatar"><span>S</span><i></i></div><div class="assistant-heading"><strong>SENPUB AI</strong><small><span class="online-dot"></span> Assistant de création</small></div><button aria-label="Nouvelle conversation" class="icon-button" id="reset-button" title="Nouvelle conversation" type="button">↻</button></div>
+<div aria-live="polite" class="conversation" id="conversation"><div class="message-row assistant-row"><div aria-hidden="true" class="message-avatar">S</div><div class="message-content"><div class="message-meta">SENPUB AI <time>maintenant</time></div><div class="message-bubble">Nanga def ? Décrivez simplement ce que vous souhaitez créer. Je vous aiderai à préparer votre demande.</div></div></div></div>
+<form class="composer" id="composer-form"><label class="sr-only" for="composer-input">Votre réponse</label><textarea id="composer-input" placeholder="Ex. Une vidéo TikTok pour mon lait corporel Brownskin..." required="" rows="2"></textarea><div class="composer-footer"><span class="composer-hint"><span aria-hidden="true" class="sparkle">✳</span> Une idée suffit pour commencer</span><button class="send-button" id="send-button" type="submit"><span id="send-label">Analyser</span><span aria-hidden="true">↗</span></button></div></form>
+<div class="question-progress" hidden="" id="question-progress"><span class="progress-track"><i id="progress-fill"></i></span><span id="progress-label"></span></div>
+</section>
+<aside aria-label="Aperçu du dossier" class="brief-panel">
+<section class="panel brief-card"><div class="brief-topline"><span class="section-kicker">VOTRE DOSSIER</span><span class="brief-state" id="brief-state">EN ATTENTE</span></div><div aria-hidden="true" class="brief-service-icon" id="brief-service-icon">✳</div><h2 id="brief-title">Votre projet<br/>commence ici.</h2><p class="brief-intro" id="brief-intro">Les détails partagés apparaîtront au fur et à mesure de la conversation.</p><div class="brief-divider"></div><div class="brief-facts" id="brief-facts"><div class="empty-fact"><span></span><span></span></div><div class="empty-fact short"><span></span><span></span></div><div class="empty-fact"><span></span><span></span></div></div><div class="brief-actions" hidden="" id="brief-actions"><button class="primary-button" id="generate-button" type="button">Générer le dossier <span aria-hidden="true">→</span></button></div></section>
+<section class="result-card" hidden="" id="result-card"><div class="result-head"><div><span class="section-kicker">DOSSIER PRÊT</span><h2>À transmettre</h2></div><span aria-label="Prêt" class="ready-check">✓</span></div><p class="ready-message">J'ai suffisamment d'informations pour préparer votre projet.</p><div aria-label="Format du résultat" class="result-tabs" role="tablist"><button aria-selected="true" class="result-tab is-active" data-result-tab="preview" role="tab" type="button">Aperçu</button><button aria-selected="false" class="result-tab" data-result-tab="json" role="tab" type="button">JSON</button></div><div class="result-content" id="result-preview" role="tabpanel"></div><div class="json-content" hidden="" id="result-json" role="tabpanel"><pre id="json-output"></pre></div><div class="result-actions"><button class="secondary-button" id="copy-button" type="button"><span aria-hidden="true">▣</span> Copier le prompt</button><button aria-label="Télécharger le JSON" class="icon-button download-button" id="download-button" title="Télécharger le JSON" type="button">↓</button></div><button class="webhook-button" hidden="" id="webhook-send-button" type="button">Envoyer au dashboard <span aria-hidden="true">↗</span></button><p aria-live="polite" class="delivery-status" id="delivery-status"></p></section>
+</aside>
+</div>
+<footer class="page-footer"><span>CRÉER AVEC SENS.</span><span>DAKAR · SÉNÉGAL</span></footer>
+</section>
+
+
+</main>
+</div>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+</body>
 </html>
