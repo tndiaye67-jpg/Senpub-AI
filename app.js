@@ -198,6 +198,11 @@ async function loadAdminWorkspace() {
   catch (error) { $('#requests-list').innerHTML = `<div class="empty-requests"><strong>Chargement impossible</strong><p>${escapeHtml(error.message)}</p></div>`; }
 }
 async function saveGeneratedRequest(request) {
+  updatePaymentUI(request);
+  await saveGeneratedRequestBase(request);
+  updatePaymentUI(request);
+}
+async function saveGeneratedRequestBase(request) {
   const status = $('#delivery-status');
   if (!cloudEnabled) {
     status.textContent = cloudConfigured ? 'Backend Supabase invalide ou indisponible; enregistrement cloud non confirmé.' : 'Non enregistré dans un dashboard partagé : configure Supabase. Ce dossier reste enregistré dans ce navigateur.';
@@ -215,6 +220,52 @@ async function saveGeneratedRequest(request) {
     status.className = 'delivery-status is-error';
   }
 }
+
+// ---- Paiement PayTech (via l'Edge Function Supabase ; aucune clé PayTech dans le navigateur) ----
+const PAYMENT_FUNCTION_URL = cloudEnabled ? `${backendConfig.supabaseUrl.replace(/\/+$/, '')}/functions/v1/paytech-create-payment` : '';
+let paymentInProgress = false;
+function setPaymentStatus(text, isError = false) { const el = $('#payment-status'); el.textContent = text; el.classList.toggle('is-error', isError); }
+function updatePaymentUI(request = currentRequest) {
+  if (PORTAL !== 'client') return;
+  const button = $('#pay-button');
+  const price = request?.result ? ORDER_PRICES[request.service] : null;
+  button.hidden = !price;
+  if (!price || paymentInProgress) return;
+  $('#pay-amount').textContent = `${price.toLocaleString('fr-FR')} FCFA`;
+  const ready = Boolean(PAYMENT_FUNCTION_URL && request.isCloud);
+  button.disabled = !ready;
+  if (ready) setPaymentStatus('Paiement sécurisé par PayTech : Wave, Orange Money ou carte bancaire.');
+  else if (!PAYMENT_FUNCTION_URL) setPaymentStatus('Le paiement en ligne n’est pas disponible pour le moment.');
+  else setPaymentStatus('Le paiement sera disponible dès que la demande est enregistrée.');
+}
+async function startPayment() {
+  const request = currentRequest;
+  const price = request ? ORDER_PRICES[request.service] : null;
+  if (!request?.isCloud || !price || !PAYMENT_FUNCTION_URL || paymentInProgress) return;
+  const button = $('#pay-button');
+  paymentInProgress = true;
+  button.disabled = true;
+  setPaymentStatus('Redirection vers PayTech…');
+  const label = SERVICE_LABELS[request.service] || request.service;
+  try {
+    const response = await fetch(PAYMENT_FUNCTION_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: backendConfig.supabaseAnonKey },
+      body: JSON.stringify({ item_name: label, item_price: price, ref_command: request.id, command_name: `SenPub AI – ${label} ${request.id}` }),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || data.success !== 1 || !data.redirect_url) throw new Error(data.message || `Erreur ${response.status}`);
+    const target = new URL(data.redirect_url);
+    if (target.protocol !== 'https:' || !/(^|\.)paytech\.sn$/.test(target.hostname)) throw new Error('Adresse de paiement inattendue.');
+    window.location.assign(target.href);
+  } catch (error) {
+    paymentInProgress = false;
+    button.disabled = false;
+    setPaymentStatus(`Paiement impossible pour le moment (${error.message}). Ta demande est bien enregistrée : réessaie dans un instant.`, true);
+  }
+}
+$('#pay-button').addEventListener('click', startPayment);
+window.addEventListener('pageshow', (event) => { if (event.persisted) { paymentInProgress = false; updatePaymentUI(); } });
 
 $('#admin-login-form').addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -239,7 +290,7 @@ $('#admin-forgot-password').addEventListener('click', async (event) => {
   button.disabled = true;
   $('#admin-access-message').textContent = 'Envoi du lien de récupération…';
   try {
-    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: 'https://mellifluous-speculoos-27dd6b.netlify.app/reset-password' });
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
     if (error) {
       const rateLimited = error.status === 429 || /rate.?limit|too many|email.*limit/i.test(error.message || '');
       $('#admin-access-message').textContent = rateLimited
@@ -335,7 +386,7 @@ function buildPrompt(r) {
 function buildScript(r) { if (r.service !== 'video') return ''; const f=r.fields; return `SCRIPT VIDÉO (${f.duration || '15 à 20 secondes'})\n\n0–3 s | ACCROCHE\nImage : plan attractif du produit dans un décor lumineux.\nVoix / texte (${f.language || 'français'}) : « Vous cherchez ${f.description || 'un produit de qualité'} ? »\n\n3–10 s | DÉCOUVERTE\nImage : montrer ${f.product || 'le produit'} en situation et faire ressortir ses bénéfices.\nVoix / texte : « Découvrez ${f.product || 'notre produit'}${f.description ? `, ${f.description}` : ''}. »\n\n10–15 s | CONVERSION\nImage : packshot final, nom de marque et coordonnées lisibles.\nVoix / texte : « ${f.cta || 'Commandez dès maintenant'}${f.price ? `, à ${f.price}` : ''}.${f.phone ? ` Contactez-nous au ${f.phone}.` : ''} »\n\nSous-titres lisibles sur mobile. Adapter le rythme à ${f.platform || 'la plateforme choisie'}.`; }
 function buildProductionInfo(r) { const f=r.fields; const items=[`Service : ${SERVICE_LABELS[r.service]}`]; if(f.platform) items.push(`Plateforme : ${f.platform}`); if(f.format) items.push(`Format : ${f.format}`); else if(r.service==='video') items.push(`Format conseillé : vertical 9:16 pour ${f.platform || 'les réseaux sociaux'}`); if(f.duration) items.push(`Durée : ${f.duration}`); if(f.language) items.push(`Langue : ${f.language}`); else if(r.service==='video') items.push('Langue : français (par défaut)'); if(f.phone) items.push(`Contact : ${f.phone}`); if(f.price) items.push(`Prix / offre à vérifier avant publication : ${f.price}`); items.push('Vérifier l’orthographe, les coordonnées et les éléments de marque avant diffusion.'); return items.join('\n'); }
 function generateResult(r) { r.result={service:SERVICE_LABELS[r.service],client_description:r.client_description,brief:buildBrief(r),prompt:buildPrompt(r),script:buildScript(r),production_info:buildProductionInfo(r),order_price_fcfa:ORDER_PRICES[r.service] ?? null,status:'prompt_ready'}; r.updated_at=new Date().toISOString(); const index=requests.findIndex((item)=>item.id===r.id); if(index<0) requests.unshift(r); else requests[index]=r; setActiveRequest(r); saveState(); renderRequestCount(); saveGeneratedRequest(r); }
-function renderResult(r) { const d=r.result; const sections=[['RÉSUMÉ DE LA DEMANDE',d.client_description],['BRIEF PROFESSIONNEL',d.brief],['TARIF DE COMMANDE',d.order_price_fcfa == null ? 'Tarif à confirmer' : `${d.order_price_fcfa.toLocaleString('fr-FR')} FCFA · prix fixe`],['PROMPT FINAL',d.prompt],...(d.script?[['SCRIPT',d.script]]:[]),['INFORMATIONS DE PRODUCTION',d.production_info]]; $('#result-preview').innerHTML=sections.map(([h,v])=>`<section class="result-section"><h3>${h}</h3><p>${escapeHtml(v)}</p></section>`).join(''); $('#json-output').textContent=JSON.stringify(d,null,2); $('#webhook-send-button').hidden=!webhookUrl; $('#delivery-status').textContent=''; $('#delivery-status').className='delivery-status'; }
+function renderResult(r) { const d=r.result; const sections=[['RÉSUMÉ DE LA DEMANDE',d.client_description],['BRIEF PROFESSIONNEL',d.brief],['TARIF DE COMMANDE',d.order_price_fcfa == null ? 'Tarif à confirmer' : `${d.order_price_fcfa.toLocaleString('fr-FR')} FCFA · prix fixe`],['PROMPT FINAL',d.prompt],...(d.script?[['SCRIPT',d.script]]:[]),['INFORMATIONS DE PRODUCTION',d.production_info]]; $('#result-preview').innerHTML=sections.map(([h,v])=>`<section class="result-section"><h3>${h}</h3><p>${escapeHtml(v)}</p></section>`).join(''); $('#json-output').textContent=JSON.stringify(d,null,2); $('#webhook-send-button').hidden=!webhookUrl; $('#delivery-status').textContent=''; $('#delivery-status').className='delivery-status'; updatePaymentUI(r); }
 
 $('#composer-form').addEventListener('submit',(event)=>{event.preventDefault();const text=composerInput.value.trim();if(!text)return;composerInput.value='';if(!currentRequest||currentRequest.result){startRequest(text);return;}if(!currentRequest.service){currentRequest.client_description+=`\n${text}`;currentRequest.service=detectService(text);if(currentRequest.service)selectService(currentRequest.service);else{addMessage('Choisissez un service pour continuer.','assistant',Object.entries(SERVICE_LABELS).map(([value,label])=>({value,label})));saveState();}return;}if(currentQuestion){answerQuestion(text);return;}addMessage(text,'user');currentRequest.client_description+=`\nComplément : ${text}`;Object.assign(currentRequest.fields,extractFields(text,currentRequest.service));questionQueue=queueMissingQuestions(currentRequest.service,currentRequest.fields);addMessage('Merci, j’ajoute ces précisions à votre demande.');askNextQuestion();saveState();});
 $('#generate-button').addEventListener('click',()=>{if(currentRequest&&!currentRequest.result){addMessage(language==='wo'?WOLOF.done:WOLOF.done);generateResult(currentRequest);}});

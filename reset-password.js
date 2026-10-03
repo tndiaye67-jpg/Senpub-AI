@@ -59,7 +59,7 @@ if (!supabaseClient) {
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
-  if (!supabase || !recoverySessionValid) {
+  if (!supabaseClient || !recoverySessionValid) {
     showMessage('La session de récupération n’est plus valide. Demande un nouveau lien.', 'error');
     form.hidden = true;
     return;

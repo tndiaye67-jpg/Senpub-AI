@@ -245,3 +245,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .poster-hotspot:focus-visible { outline: 3px solid #f0c333; outline-offset: 2px; }
 
 body[data-portal="admin"] #view-create .composer { display: none; }
+
+/* ===== Paiement PayTech ===== */
+.payment-box { display: grid; gap: 8px; margin-top: 12px; }
+.pay-button { min-height: 46px; border: 0; border-radius: 10px; padding: 0 18px; color: #3a2a00; background: linear-gradient(135deg, #ffd93b, #f5a60b); font: 800 15px 'DM Sans', sans-serif; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.pay-button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(245,166,11,.35); }
+.pay-button:disabled { cursor: not-allowed; opacity: .55; }
+.pay-button[hidden] { display: none; }
+.payment-status { margin: 0; color: #5f7166; font-size: 13px; line-height: 1.5; }
+.payment-status.is-error { color: #b3261e; }
